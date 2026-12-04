@@ -534,6 +534,9 @@ export default function TownMap() {
       if ((key === 'enter' || key === ' ') && nearBuilding && !modalBuilding) {
         enterBuilding(nearBuilding)
       }
+      if (key === 'escape' && modalBuilding) {
+        setModalBuilding(null)
+      }
     }
     const onKeyUp = (e: KeyboardEvent) => {
       pressedKeys.current.delete(e.key.toLowerCase())
