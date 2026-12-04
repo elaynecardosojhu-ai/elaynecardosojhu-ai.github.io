@@ -8,13 +8,13 @@ const DEFAULT_SIDEBAR_WIDTH = 400
 const MIN_SIDEBAR_WIDTH = 260
 const MAX_SIDEBAR_WIDTH = 560
 
-type TabId = 'about' | 'what-i-do' | 'books' | 'papers' | 'game'
+type TabId = 'about' | 'what-i-do' | 'papers' | 'books' | 'game'
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'about', label: 'About me' },
   { id: 'what-i-do', label: 'What I do' },
-  { id: 'books', label: 'Books I am reading' },
   { id: 'papers', label: 'Selected papers' },
+  { id: 'books', label: 'Books I am reading' },
   { id: 'game', label: 'About the game' },
 ]
 
@@ -143,7 +143,7 @@ export default function HomeSections() {
           {activeTab === 'what-i-do' && (
             <div className="home-section__inner">
               <h2 className="home-section__title">Research Software Engineer</h2>
-              <p>
+              <p className="home-papers__intro">
                 I'm a Research Software Engineer at{' '}
                 <a href="https://recod.ai" target="_blank" rel="noreferrer">
                   Recod.ai
@@ -152,7 +152,7 @@ export default function HomeSections() {
                 and into the real world, deployed and running in the cloud, in production,
                 powering actual industry use cases.
               </p>
-              <p>
+              <p className="home-papers__intro">
                 Half of that job is technical. The other half is people. Turns out communication
                 is just as important as code! I work across the full life cycle of a solution,
                 from the very first conversation to long after it ships: spotting issues before
@@ -160,6 +160,40 @@ export default function HomeSections() {
                 refactoring code so it doesn't collapse under its own weight, and generally making
                 sure research ideas survive contact with production.
               </p>
+            </div>
+          )}
+
+          {activeTab === 'papers' && (
+            <div className="home-section__inner">
+              <h2 className="home-section__title">Selected papers (in collaboration)</h2>
+              <p className="home-papers__intro">
+                I collaborate with researchers throughout the development of their projects,
+                providing technical input and helping address challenges that arise along the
+                way. This includes investigating data inconsistencies, improving data workflows,
+                evaluating technical approaches, refactoring research code, and making solutions
+                more robust and maintainable. I participate in the papers revision prior to
+                submission, providing feedback on technical aspects, methodology implementation,
+                and the clarity of how the work is presented. I ultimately lead the deployment of
+                resulting solutions from experimental environments into production, making them
+                available for practical use by teams in the industry.
+              </p>
+              <ul className="home-papers">
+                {SELECTED_PAPERS.map((paper) => (
+                  <li key={paper.title} className="home-papers__item">
+                    <p className="home-papers__title">
+                      {paper.url ? (
+                        <a href={paper.url} target="_blank" rel="noreferrer">
+                          {paper.title}
+                        </a>
+                      ) : (
+                        paper.title
+                      )}
+                    </p>
+                    <p className="home-papers__authors">{paper.authors}</p>
+                    {paper.venue && <p className="home-papers__venue">{paper.venue}</p>}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
@@ -204,40 +238,6 @@ export default function HomeSections() {
                       <span className="home-books__author">{book.author}</span>
                       {book.note && <p className="home-books__note">{book.note}</p>}
                     </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {activeTab === 'papers' && (
-            <div className="home-section__inner">
-              <h2 className="home-section__title">Selected papers (in collaboration)</h2>
-              <p className="home-papers__intro">
-                I collaborate with researchers throughout the development of their projects,
-                providing technical input and helping address challenges that arise along the
-                way. This includes investigating data inconsistencies, improving data workflows,
-                evaluating technical approaches, refactoring research code, and making solutions
-                more robust and maintainable. I participate in the papers revision prior to
-                submission, providing feedback on technical aspects, methodology implementation,
-                and the clarity of how the work is presented. I ultimately lead the deployment of
-                resulting solutions from experimental environments into production, making them
-                available for practical use by teams in the industry.
-              </p>
-              <ul className="home-papers">
-                {SELECTED_PAPERS.map((paper) => (
-                  <li key={paper.title} className="home-papers__item">
-                    <p className="home-papers__title">
-                      {paper.url ? (
-                        <a href={paper.url} target="_blank" rel="noreferrer">
-                          {paper.title}
-                        </a>
-                      ) : (
-                        paper.title
-                      )}
-                    </p>
-                    <p className="home-papers__authors">{paper.authors}</p>
-                    {paper.venue && <p className="home-papers__venue">{paper.venue}</p>}
                   </li>
                 ))}
               </ul>
