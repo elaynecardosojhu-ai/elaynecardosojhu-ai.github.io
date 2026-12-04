@@ -151,6 +151,16 @@
   pointer-events: none;
 }
 
+.town-trophy-emoji {
+  font-size: 22px;
+  text-anchor: middle;
+  animation: town-pickup-bob 1.6s ease-in-out infinite;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
 @keyframes town-pickup-bob {
   0%,
   100% {

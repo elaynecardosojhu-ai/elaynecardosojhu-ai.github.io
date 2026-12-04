@@ -370,6 +370,7 @@ export default function TownMap() {
   const [airportLoopAvailable, setAirportLoopAvailable] = useState(false)
   const [loveAvailable, setLoveAvailable] = useState(false)
   const [loopAllVisited, setLoopAllVisited] = useState(false)
+  const [showTrophy, setShowTrophy] = useState(false)
   const [checkmarkReady, setCheckmarkReady] = useState<Set<string>>(new Set())
   const [explorationStat, setExplorationStat] = useState(
     TOTAL_STOPS > 0 ? Math.round((visited.size / TOTAL_STOPS) * 100) : 0,
@@ -437,6 +438,7 @@ export default function TownMap() {
   const companionsSpawnedRef = useRef(false)
   const divorceDoneRef = useRef(false)
   const celebrationTimeoutRef = useRef<number | null>(null)
+  const trophyTimeoutRef = useRef<number | null>(null)
   const checkmarkTimeoutsRef = useRef<Record<string, number>>({})
   const weddingDoneRef = useRef(false)
   playerRef.current = player
@@ -455,6 +457,9 @@ export default function TownMap() {
     loopVisitedRef.current.add(key)
     if (LOOP_KEYS.every((k) => loopVisitedRef.current.has(k))) {
       setLoopAllVisited(true)
+      setShowTrophy(true)
+      if (trophyTimeoutRef.current !== null) window.clearTimeout(trophyTimeoutRef.current)
+      trophyTimeoutRef.current = window.setTimeout(() => setShowTrophy(false), 6000)
     }
   }
 
@@ -1125,6 +1130,7 @@ export default function TownMap() {
   useEffect(() => {
     return () => {
       if (celebrationTimeoutRef.current !== null) window.clearTimeout(celebrationTimeoutRef.current)
+      if (trophyTimeoutRef.current !== null) window.clearTimeout(trophyTimeoutRef.current)
       if (motoRevertTimeoutRef.current !== null) window.clearTimeout(motoRevertTimeoutRef.current)
       if (passportAppearTimeoutRef.current !== null) window.clearTimeout(passportAppearTimeoutRef.current)
       if (hat2AppearTimeoutRef.current !== null) window.clearTimeout(hat2AppearTimeoutRef.current)
@@ -1584,6 +1590,16 @@ export default function TownMap() {
                   🤢
                 </text>
               )}
+              {showTrophy && (
+                <text
+                  x={player.x}
+                  y={player.y - (motoActive ? vehicleHeight : PLAYER_HEIGHT) / 2 - 8}
+                  textAnchor="middle"
+                  className="town-trophy-emoji"
+                >
+                  🏆
+                </text>
+              )}
             </>
           )}
         </svg>
@@ -1598,12 +1614,6 @@ export default function TownMap() {
         </p>
       )}
       </div>
-
-      {nearBuilding && !modalBuilding && (
-        <button className="town-enter-prompt" onClick={() => enterBuilding(nearBuilding)}>
-          Press Enter to go into {nearBuilding.label}
-        </button>
-      )}
 
       {modalBuilding && (
         <div className="town-modal__backdrop" onClick={() => setModalBuilding(null)}>
