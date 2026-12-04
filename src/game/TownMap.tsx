@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
 import meFront from '../assets/characters/me-front.png'
 import meBack from '../assets/characters/me-back.png'
 import meWalk from '../assets/characters/me-walk.png'
@@ -338,7 +337,6 @@ export default function TownMap() {
   const [walkFrame, setWalkFrame] = useState(0)
   const [nearBuilding, setNearBuilding] = useState<Building | null>(null)
   const [modalBuilding, setModalBuilding] = useState<Building | null>(null)
-  const [justVisited, setJustVisited] = useState(false)
   const [him, setHim] = useState<Point>({ x: ROAD_X1, y: ROAD2_Y })
   const [himFacingLeft, setHimFacingLeft] = useState(false)
   const [himWalkFrame, setHimWalkFrame] = useState(0)
@@ -1241,8 +1239,7 @@ export default function TownMap() {
   }, [player])
 
   function enterBuilding(building: Building) {
-    const gained = visit(building.id)
-    setJustVisited(gained)
+    visit(building.id)
     setModalBuilding(building)
   }
 
@@ -1622,16 +1619,11 @@ export default function TownMap() {
         <div className="town-modal__backdrop" onClick={() => setModalBuilding(null)}>
           <div className="town-modal" onClick={(e) => e.stopPropagation()}>
             <h2>{modalBuilding.label}</h2>
-            <p>{justVisited ? modalBuilding.flavor : modalBuilding.returnFlavor}</p>
+            <p>{modalBuilding.flavor}</p>
             <div className="town-modal__actions">
               <button className="town-modal__secondary" onClick={() => setModalBuilding(null)}>
                 Stay in town
               </button>
-              {modalBuilding.route && (
-                <Link className="town-modal__primary" to={modalBuilding.route}>
-                  Go inside →
-                </Link>
-              )}
             </div>
           </div>
         </div>
