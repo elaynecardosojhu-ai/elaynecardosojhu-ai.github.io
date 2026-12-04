@@ -33,7 +33,7 @@ export const BUILDINGS: Building[] = [
     y: 60,
     width: 110,
     height: 90,
-    flavor: 'A quiet moment to catch your breath before the next chapter.',
+    flavor: "I'm non religious. The church here represents the wedding place, but we actually did court and BBQ!",
     returnFlavor: 'Still peaceful in here.',
   },
   {
@@ -43,7 +43,7 @@ export const BUILDINGS: Building[] = [
     y: 60,
     width: 100,
     height: 90,
-    flavor: 'Yes, I worked here! True story.',
+    flavor: 'A long, long time ago, I worked here. Great learning about law suits in the Criminal and later in the Family court. True story!',
     returnFlavor: 'Still standing tall — good memories in this building.',
   },
   {
@@ -54,7 +54,7 @@ export const BUILDINGS: Building[] = [
     width: 130,
     height: 90,
     doorOffsetX: 18,
-    flavor: 'Where it all started — early mornings, uniforms, and a lot of homework.',
+    flavor: 'One of my first jobs as a Software Developer. I love the school environment!',
     returnFlavor: 'Still hear the school bell every time I walk by.',
   },
   {
@@ -65,7 +65,7 @@ export const BUILDINGS: Building[] = [
     width: 130,
     height: 90,
     doorOffsetX: 18,
-    flavor: "This is where I currently work — building software, one feature at a time.",
+    flavor: 'Also worked here! Great friends, great environment! I led the Data Migration team.',
     returnFlavor: 'Still clocked in — the work keeps evolving.',
   },
 
@@ -78,7 +78,7 @@ export const BUILDINGS: Building[] = [
     width: 170,
     height: 90,
     route: '/resume',
-    flavor: 'You walk through the quad, remembering lectures and late nights in the library. Time to check the transcript.',
+    flavor: 'My alma mater! Where I got my first Bachelors degree! And my second! And where I work today! Such a mom!',
     returnFlavor: 'Back on campus — some things never change.',
   },
   {
@@ -89,7 +89,7 @@ export const BUILDINGS: Building[] = [
     width: 220,
     height: 90,
     route: '/contact',
-    flavor: 'You check the arrivals board — looks like someone wants to get in touch.',
+    flavor: 'I have butterflies in my stomach every time! I love exploring the world, living in different cities than my own, making new friends, building new projects! I did my doctoral studies abroad, and soon embarking on a new adventure!',
     returnFlavor: 'Still no new arrivals, but the gate is always open.',
   },
   {
@@ -99,7 +99,7 @@ export const BUILDINGS: Building[] = [
     y: 200,
     width: 130,
     height: 90,
-    flavor: 'You think about setting up a way for people to support your work... maybe a Pix/donation link soon.',
+    flavor: 'This represents my evolving purchasing power. As a joke! Evolving vehicles: Scooter, Motorcycle, Car. I miss my bike!',
     returnFlavor: 'Still just an idea — support options coming soon!',
   },
 
@@ -111,7 +111,7 @@ export const BUILDINGS: Building[] = [
     y: 340,
     width: 120,
     height: 90,
-    flavor: 'You sneak in a quick workout. Discipline off the clock helps the work on it.',
+    flavor: 'Today, I try to keep healthy by finding a work-life balance. Keep it up! Or you will need to check in to the hospital!',
     returnFlavor: 'Still keeping up the habit.',
   },
   {
@@ -121,7 +121,7 @@ export const BUILDINGS: Building[] = [
     y: 340,
     width: 150,
     height: 90,
-    flavor: 'You grab a coffee and some snacks — fuel for the next sprint.',
+    flavor: 'Also part of a healthy life. You are what you eat! Health receipts here soon!',
     returnFlavor: 'Same shelves, same snacks, still good.',
   },
   {
@@ -132,7 +132,7 @@ export const BUILDINGS: Building[] = [
     width: 130,
     height: 90,
     route: '/about',
-    flavor: 'You head home and put your feet up. This is where the story starts.',
+    flavor: 'Recharging station. My home is my realm. Two doggies I love to death, and a mischievous kitty. Malbec is the boy, Pietra is the girl, Valentina is the kitty. Restoring my Happiness bar.',
     returnFlavor: "Back home again — nothing's changed, but it's good to visit.",
   },
   {
@@ -143,7 +143,7 @@ export const BUILDINGS: Building[] = [
     width: 140,
     height: 90,
     doorOffsetX: -35,
-    flavor: "A reminder to take care of yourself — health comes before deadlines.",
+    flavor: "If you don't go regularly to the gym, or to the groceries store, you will get sick. Come here to restore your Health bar.",
     returnFlavor: 'All good here, just a check-up.',
   },
   {
@@ -153,7 +153,7 @@ export const BUILDINGS: Building[] = [
     y: 340,
     width: 110,
     height: 90,
-    flavor: 'You sit by the pond for a minute. Even side quests need a break sometimes.',
+    flavor: 'Contemplation site. I love nature, and everything in it. The feeling of belonging.',
     returnFlavor: 'Still peaceful by the water.',
   },
 ]
