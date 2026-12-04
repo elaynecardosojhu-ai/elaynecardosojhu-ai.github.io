@@ -8,10 +8,11 @@ const DEFAULT_SIDEBAR_WIDTH = 400
 const MIN_SIDEBAR_WIDTH = 260
 const MAX_SIDEBAR_WIDTH = 560
 
-type TabId = 'about' | 'books' | 'papers' | 'game'
+type TabId = 'about' | 'what-i-do' | 'books' | 'papers' | 'game'
 
 const TABS: { id: TabId; label: string }[] = [
   { id: 'about', label: 'About me' },
+  { id: 'what-i-do', label: 'What I do' },
   { id: 'books', label: 'Books I am reading' },
   { id: 'papers', label: 'Selected papers' },
   { id: 'game', label: 'About the game' },
@@ -135,6 +136,29 @@ export default function HomeSections() {
                 When I'm not working, I'm usually being a pet mom to two dogs and a cat, swimming,
                 reading a book, or exploring the worlds of Assassin's Creed (huge fan). I'm always
                 looking for something new to learn, build, or explore.
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'what-i-do' && (
+            <div className="home-section__inner">
+              <h2 className="home-section__title">Research Software Engineer</h2>
+              <p>
+                I'm a Research Software Engineer at{' '}
+                <a href="https://recod.ai" target="_blank" rel="noreferrer">
+                  Recod.ai
+                </a>{' '}
+                — go check them out! My job is to take Machine Learning solutions out of the lab
+                and into the real world, deployed and running in the cloud, in production,
+                powering actual industry use cases.
+              </p>
+              <p>
+                Half of that job is technical. The other half is people. Turns out communication
+                is just as important as code! I work across the full life cycle of a solution,
+                from the very first conversation to long after it ships: spotting issues before
+                they derail the pipeline, designing protocols that keep data quality in check,
+                refactoring code so it doesn't collapse under its own weight, and generally making
+                sure research ideas survive contact with production.
               </p>
             </div>
           )}
