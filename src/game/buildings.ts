@@ -132,7 +132,7 @@ export const BUILDINGS: Building[] = [
     width: 130,
     height: 90,
     route: '/about',
-    flavor: 'Recharging station. My home is my realm. Two doggies I love to death, and a mischievous kitty. Malbec is the boy, Pietra is the girl, Valentina is the kitty. Restoring my Happiness bar.',
+    flavor: 'Recharging station. My home is my realm. Two doggies I love to death, and a mischievous kitty. Malbec is the puppy boy, Pietra is the puppy girl, Valentina is the kitty girl. Restoring my Happiness bar.',
     returnFlavor: "Back home again — nothing's changed, but it's good to visit.",
   },
   {
