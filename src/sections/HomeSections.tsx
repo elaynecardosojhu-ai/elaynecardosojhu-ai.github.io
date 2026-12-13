@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 import { CURRENT_BOOKS } from '../data/books'
 import { SELECTED_PAPERS } from '../data/papers'
 import profilePic from '../assets/profile-pic.jpg'
+import VisitorCounter from '../components/VisitorCounter'
 import './HomeSections.css'
 
 const DEFAULT_SIDEBAR_WIDTH = 400
@@ -46,7 +47,8 @@ export default function HomeSections() {
   }, [])
 
   return (
-    <div className="home-layout">
+    <div className="home-page">
+      <div className="home-layout">
       <aside className="home-sidebar" style={{ width: sidebarWidth }}>
         <img className="home-sidebar__photo" src={profilePic} alt="Elayne" />
         <h1 className="home-sidebar__name">Elayne Cardoso de Morais, M.A.</h1>
@@ -313,6 +315,8 @@ export default function HomeSections() {
           )}
         </section>
       </div>
+      </div>
+      <VisitorCounter />
     </div>
   )
 }
