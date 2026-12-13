@@ -150,7 +150,7 @@ export default function HomeSections() {
                 <a href="https://recod.ai" target="_blank" rel="noreferrer">
                   Recod.ai
                 </a>{' '}
-                — go check them out! My job is to take Machine Learning solutions out of the lab
+                — (check us out!) My job is to take Machine Learning solutions out of the lab
                 and into the real world, deployed and running in the cloud, in production,
                 powering actual industry use cases.
               </p>
