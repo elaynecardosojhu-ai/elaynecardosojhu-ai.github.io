@@ -42,29 +42,40 @@ export default function VisitorCounter() {
           if (geo.success) {
             country = geo.country ?? null
             city = geo.city ?? null
+          } else {
+            console.error('VisitorCounter: geo lookup unsuccessful', geo)
           }
-        } catch {
+        } catch (geoError) {
           // Geo lookup is best-effort — still log the visit without location.
+          console.error('VisitorCounter: geo lookup failed', geoError)
         }
-        await supabase.from('visits').insert({ visitor_id: visitorId, country, city })
-        window.sessionStorage.setItem(SESSION_LOGGED_KEY, '1')
+        const { error: insertError } = await supabase
+          .from('visits')
+          .insert({ visitor_id: visitorId, country, city })
+        if (insertError) {
+          console.error('VisitorCounter: insert failed', insertError)
+        } else {
+          window.sessionStorage.setItem(SESSION_LOGGED_KEY, '1')
+        }
       }
 
-      const { count } = await supabase.from('visits').select('*', { count: 'exact', head: true })
-      setTotalVisits(count ?? 0)
+      const { data: visitorRows, error: countError } = await supabase.from('visits').select('visitor_id')
+      if (countError) console.error('VisitorCounter: count failed', countError)
+      const uniqueVisitors = new Set(visitorRows?.map((row) => row.visitor_id)).size
+      setTotalVisits(uniqueVisitors)
 
-      const { data } = await supabase
+      const { data, error: lastError } = await supabase
         .from('visits')
         .select('country, city')
         .neq('visitor_id', visitorId)
         .order('created_at', { ascending: false })
         .limit(1)
+      if (lastError) console.error('VisitorCounter: last visitor query failed', lastError)
 
       if (data && data.length > 0) {
         setLastVisitor({ city: data[0].city, country: data[0].country })
       }
     }
-
     run()
   }, [])
 
@@ -75,7 +86,7 @@ export default function VisitorCounter() {
   return (
     <footer className="visitor-counter">
       <span>
-        {totalVisits.toLocaleString()} visitor{totalVisits === 1 ? '' : 's'} so far
+        {totalVisits.toLocaleString()} unique visitor{totalVisits === 1 ? '' : 's'} so far
       </span>
       {lastVisitorLabel && <span>· Last visitor from {lastVisitorLabel}</span>}
     </footer>
