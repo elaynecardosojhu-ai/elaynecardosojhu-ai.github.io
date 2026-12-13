@@ -341,3 +341,50 @@
   color: var(--text-h);
   border-color: var(--border);
 }
+
+.town-mobile-controls {
+  display: none;
+}
+
+/* Only show on touch devices without a mouse/trackpad (phones/tablets),
+   never on desktop/computer, regardless of window width. */
+@media (hover: none) and (pointer: coarse) {
+  .town-mobile-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 900px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    touch-action: none;
+  }
+
+  .town-mobile-controls__row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .town-mobile-controls__btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .town-mobile-controls__btn:active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+}

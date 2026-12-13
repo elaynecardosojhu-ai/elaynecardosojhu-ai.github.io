@@ -1613,6 +1613,57 @@ export default function TownMap() {
           />
         </p>
       )}
+
+      <div className="town-mobile-controls">
+        <div className="town-mobile-controls__row">
+          <button
+            type="button"
+            className="town-mobile-controls__btn town-mobile-controls__btn--up"
+            onPointerDown={() => pressedKeys.current.add('arrowup')}
+            onPointerUp={() => pressedKeys.current.delete('arrowup')}
+            onPointerLeave={() => pressedKeys.current.delete('arrowup')}
+            onPointerCancel={() => pressedKeys.current.delete('arrowup')}
+            aria-label="Move up"
+          >
+            ▲
+          </button>
+        </div>
+        <div className="town-mobile-controls__row">
+          <button
+            type="button"
+            className="town-mobile-controls__btn town-mobile-controls__btn--left"
+            onPointerDown={() => pressedKeys.current.add('arrowleft')}
+            onPointerUp={() => pressedKeys.current.delete('arrowleft')}
+            onPointerLeave={() => pressedKeys.current.delete('arrowleft')}
+            onPointerCancel={() => pressedKeys.current.delete('arrowleft')}
+            aria-label="Move left"
+          >
+            ◀
+          </button>
+          <button
+            type="button"
+            className="town-mobile-controls__btn town-mobile-controls__btn--down"
+            onPointerDown={() => pressedKeys.current.add('arrowdown')}
+            onPointerUp={() => pressedKeys.current.delete('arrowdown')}
+            onPointerLeave={() => pressedKeys.current.delete('arrowdown')}
+            onPointerCancel={() => pressedKeys.current.delete('arrowdown')}
+            aria-label="Move down"
+          >
+            ▼
+          </button>
+          <button
+            type="button"
+            className="town-mobile-controls__btn town-mobile-controls__btn--right"
+            onPointerDown={() => pressedKeys.current.add('arrowright')}
+            onPointerUp={() => pressedKeys.current.delete('arrowright')}
+            onPointerLeave={() => pressedKeys.current.delete('arrowright')}
+            onPointerCancel={() => pressedKeys.current.delete('arrowright')}
+            aria-label="Move right"
+          >
+            ▶
+          </button>
+        </div>
+      </div>
       </div>
 
       {modalBuilding && (
